@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - '*'
+  pull_request:
+    branches:
+      - '*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+
+    strategy:
+      matrix:
+        include:
+          - config: diamond
+          - config: diamond-usb-loader
+          - config: j49
+          - config: j49-usb-loader
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+        
+      - name: Setup toolchain
+        uses: cuckoo-nest/toolchain@main
+
+      - name: Run build script
+        run: ./build.sh "${{ matrix.config }}"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.config }}
+          path: |
+            ./x-loader/x-load*
