@@ -16,6 +16,6 @@ fi
 
 (
     cd x-loader
-    make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- "${CONFIG}_config"
-    make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi-
+    make ARCH=arm "CROSS_COMPILE=$TOOLCHAIN_CROSS-" -j"$(nproc)" "${CONFIG}_config"
+    make ARCH=arm "CROSS_COMPILE=$TOOLCHAIN_CROSS-" -j"$(nproc)"
 )
